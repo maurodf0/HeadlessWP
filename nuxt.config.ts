@@ -10,7 +10,8 @@ export default defineNuxtConfig({
     'lenis/nuxt',
     '@nuxt/image',
     '@nuxtjs/seo',
-    '@nuxthub/core'
+    '@nuxthub/core',
+    '@nuxt/scripts'
   ],
   compatibilityDate: '2025-01-06',
   devtools: { enabled: true },
