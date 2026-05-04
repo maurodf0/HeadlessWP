@@ -13,7 +13,8 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxtjs/seo',
     !isVercel && '@nuxthub/core',
-    '@nuxt/scripts'
+    '@nuxt/scripts',
+    '@vercel/analytics'
   ].filter((module): module is string => Boolean(module)),
   compatibilityDate: '2025-01-06',
   devtools: { enabled: true },
