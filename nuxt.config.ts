@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const isVercel = Boolean(process.env.VERCEL)
+
 export default defineNuxtConfig({
   future: {
     compatibilityVersion: 4,
@@ -10,9 +12,9 @@ export default defineNuxtConfig({
     'lenis/nuxt',
     '@nuxt/image',
     '@nuxtjs/seo',
-    '@nuxthub/core',
+    !isVercel && '@nuxthub/core',
     '@nuxt/scripts'
-  ],
+  ].filter((module): module is string => Boolean(module)),
   compatibilityDate: '2025-01-06',
   devtools: { enabled: true },
   app: {
@@ -43,5 +45,7 @@ export default defineNuxtConfig({
   css: ['@/assets/css/main.css'],
    nitro: {
     compressPublicAssets: true,
+    // Force Vercel-compatible output only on Vercel deploys.
+    preset: isVercel ? 'vercel' : undefined,
   }
 })
