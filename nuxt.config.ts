@@ -11,7 +11,8 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxtjs/seo',
     '@nuxthub/core',
-    '@nuxt/scripts'
+    '@nuxt/scripts',
+    '@vercel/speed-insights'
   ],
   compatibilityDate: '2025-01-06',
   devtools: { enabled: true },
