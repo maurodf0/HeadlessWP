@@ -34,7 +34,8 @@ jobs:
         run: npm run build
 
       - name: Deploy to NuxtHub
-        uses: nuxt-hub/action@v1
         id: deploy
-        with:
-          project-key: headless-wp-yj8m
+        run: npx nuxthub deploy
+        env:
+          NUXT_HUB_PROJECT_KEY: ${{ secrets.NUXT_HUB_PROJECT_KEY }}
+          NUXT_HUB_API_TOKEN: ${{ secrets.NUXT_HUB_API_TOKEN }}
