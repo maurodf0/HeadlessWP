@@ -14,7 +14,8 @@ export default defineNuxtConfig({
     '@nuxtjs/seo',
     !isVercel && '@nuxthub/core',
     '@nuxt/scripts',
-    '@vercel/analytics'
+    '@vercel/analytics',
+    '@vercel/speed-insights'
   ].filter((module): module is string => Boolean(module)),
   compatibilityDate: '2025-01-06',
   devtools: { enabled: true },
